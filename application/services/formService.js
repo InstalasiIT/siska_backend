@@ -55,6 +55,7 @@ export default class formService {
       softDelete: false,
     });
 
+    dataKelas.push({ kd_ruangperawatan: 0, nama: "IGD" });
 
     return {
       data: dataKelas,
@@ -98,8 +99,8 @@ export default class formService {
             data: user[0],
           };
         }
-      }else{
-        return false
+      } else {
+        return false;
       }
     } catch (error) {
       console.log(error.message);
