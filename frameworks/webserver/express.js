@@ -20,9 +20,9 @@ export default function expressConfig(app) {
       }
 
       const allowedOrigins = [
-        "http://localhost",
+        "https://my.syamrabu.com",
         "http://localhost:3000",
-        "http://127.0.0.1",
+        "https://my.syamrabu.com/api-siska",
         "http://127.0.0.1:3000",
         "http://172.16.32.11",
         "http://192.168.114.27",
@@ -65,13 +65,12 @@ export default function expressConfig(app) {
       limit: "50mb",
       extended: true,
       parameterLimit: 50000,
-    })
+    }),
   );
 
   app.use(express.json({ limit: "15mb" }));
   app.use(express.urlencoded({ extended: true, limit: "15mb" }));
   app.use("/assets", express.static(path.join(process.cwd(), "assets")));
-
 
   app.use(morgan("combined"));
 }
